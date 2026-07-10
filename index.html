@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Un crucigrama para ti 💕</title>
+<title>CRUCILOVE</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700;800&display=swap');
 
@@ -269,6 +269,101 @@
     z-index: 49;
   }
 
+  .letter-btn{
+    pointer-events:auto;
+    margin-top: 14px;
+    background: var(--pink-deep);
+    color: #fff;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px -10px rgba(232,140,166,0.6);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .4s ease, transform .4s ease, background .15s;
+  }
+  .letter-btn.show{ opacity:1; transform: translateY(0); }
+  .letter-btn:hover{ background:#dd7d9a; }
+
+  .letter-overlay{
+    position: fixed;
+    inset:0;
+    z-index: 60;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: rgba(110, 70, 80, 0.32);
+    opacity:0;
+    pointer-events:none;
+    transition: opacity .3s ease;
+    padding: 20px;
+  }
+  .letter-overlay.show{ opacity:1; pointer-events:auto; }
+
+  .letter-card{
+    position:relative;
+    background: #fffaf3;
+    max-width: 440px;
+    width:100%;
+    max-height: 85vh;
+    overflow-y:auto;
+    border-radius: 18px;
+    padding: 40px 26px 30px;
+    box-shadow: 0 30px 60px -20px rgba(90,50,60,0.45);
+    transform: scale(0.92) translateY(10px);
+    transition: transform .35s cubic-bezier(.2,1.2,.4,1);
+  }
+  .letter-overlay.show .letter-card{ transform: scale(1) translateY(0); }
+
+  .letter-close{
+    position:absolute;
+    top: 12px; right: 14px;
+    background:none;
+    border:none;
+    font-size: 16px;
+    color: var(--text-soft);
+    cursor:pointer;
+    padding: 4px;
+  }
+  .letter-close:hover{ color: var(--pink-deep); }
+
+  .seal{
+    text-align:center;
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+
+  .letter-body p{
+    font-family:'Fraunces', serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text);
+    margin: 0 0 16px;
+    text-align:left;
+  }
+
+  .letter-body .shout{
+    text-align:center;
+    font-weight: 700;
+    font-style: normal;
+    color: var(--pink-deep);
+    letter-spacing: 0.4px;
+  }
+
+  .letter-body .highlight{
+    text-align:center;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--pink-deep);
+    margin-top: 20px;
+    margin-bottom: 0;
+  }
+
   @media (min-width: 480px){
     :root{ --cell: 32px; }
   }
@@ -288,7 +383,7 @@
 <div class="page">
   <div class="card">
     <header>
-      <h1>Un crucigrama para ti 💕</h1>
+      <h1>CRUCILOVE</h1>
     </header>
 
     <div class="content">
@@ -317,6 +412,19 @@
 <div class="celebration" id="celebration">
   <div class="big">¡YYEEEYYYY!</div>
   <div class="small">LO COMPLETASTE 🎉</div>
+  <button class="letter-btn" id="letter-btn">💌 Abrir mi carta</button>
+</div>
+
+<div class="letter-overlay" id="letter-overlay">
+  <div class="letter-card">
+    <button class="letter-close" id="letter-close">✕</button>
+    <div class="seal">💗</div>
+    <div class="letter-body">
+      <p>Mi amor, te pido que me perdones en serio por lo que hice. No sé cómo pude llegar a pensar que podía vivir en un mundo en el que no estuviéramos juntos. Te amo con todo mi corazón y te voy a demostrar que voy a luchar para poder seguir cumpliendo muchísimos meses más.</p>
+      <p class="shout">TE AMO MUCHO MUCHO MUCHO</p>
+      <p class="highlight">FELICES 10 MESES<br>MUAAKKKKKKK</p>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -516,7 +624,7 @@
       statusEl.textContent = '';
       celebrate();
     } else if(!allCorrect){
-      statusEl.textContent = 'casi... revisa las casillas en rosado 💗';
+      statusEl.textContent = 'casi... revisa las casillas en rosado';
     }
   }
 
@@ -529,6 +637,8 @@
     celebrated = false;
     statusEl.textContent = '';
     document.getElementById('celebration').classList.remove('show');
+    document.getElementById('letter-btn').classList.remove('show');
+    document.getElementById('letter-overlay').classList.remove('show');
   });
 
   // ---- Celebration + confetti ----
@@ -592,7 +702,19 @@
     setTimeout(() => spawnBurst(), 400);
     setTimeout(() => { spawning = false; }, 900);
     if(!rafId) animate();
+    setTimeout(() => letterBtn.classList.add('show'), 1300);
   }
+
+  // ---- Letter ----
+  const letterBtn = document.getElementById('letter-btn');
+  const letterOverlay = document.getElementById('letter-overlay');
+  const letterClose = document.getElementById('letter-close');
+
+  letterBtn.addEventListener('click', () => letterOverlay.classList.add('show'));
+  letterClose.addEventListener('click', () => letterOverlay.classList.remove('show'));
+  letterOverlay.addEventListener('click', (e) => {
+    if(e.target === letterOverlay) letterOverlay.classList.remove('show');
+  });
 
 })();
 </script>
